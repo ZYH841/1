@@ -44,8 +44,8 @@ TIM_HandleTypeDef htim2;
 TIM_HandleTypeDef htim3;
 
 /* USER CODE BEGIN PV */
-int a,b,c;
-uint16_t cnt=0;
+volatile int a,b,c;
+volatile uint16_t cnt=0;
 
 
 /* USER CODE END PV */
@@ -97,6 +97,8 @@ int main(void)
   MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
   HAL_TIM_Base_Start_IT(&htim2);
+	HAL_GPIO_WritePin(GPIOB,GPIO_PIN_7,GPIO_PIN_SET);
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
