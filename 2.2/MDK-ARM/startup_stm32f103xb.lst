@@ -472,11 +472,11 @@ ARM Macro Assembler    Page 8
               00000200 
               00000000 
 Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M3 --apcs=interw
-ork --depend=2.2\startup_stm32f103xb.d -o2.2\startup_stm32f103xb.o -I.\RTE\_2.2
- -ID:\keil5\pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include -ID:\keil5\pack\Keil\STM32F
-1xx_DFP\2.4.0\Device\Include --predefine="__UVISION_VERSION SETA 537" --predefi
-ne="_RTE_ SETA 1" --predefine="STM32F10X_MD SETA 1" --predefine="_RTE_ SETA 1" 
---list=startup_stm32f103xb.lst startup_stm32f103xb.s
+ork --depend=duoji\startup_stm32f103xb.d -oduoji\startup_stm32f103xb.o -I.\RTE\
+_duoji -ID:\keil5\pack\ARM\CMSIS\5.9.0\CMSIS\Core\Include -ID:\keil5\pack\Keil\
+STM32F1xx_DFP\2.4.0\Device\Include --predefine="__UVISION_VERSION SETA 537" --p
+redefine="_RTE_ SETA 1" --predefine="STM32F10X_MD SETA 1" --predefine="_RTE_ SE
+TA 1" --list=startup_stm32f103xb.lst startup_stm32f103xb.s
 
 
 
