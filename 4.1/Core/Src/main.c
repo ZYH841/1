@@ -102,7 +102,7 @@ int main(void)
 	uint8_t map= 0x00;
 if(HAL_I2C_IsDeviceReady(&hi2c1,(uint16_t)(addr<<1),3,20)==HAL_OK)
 {
-	HAL_I2C_Master_Transmit(&hi2c1, addr<<1, &reg, 1, 20);
+	HAL_I2C_Master_Transmit(&hi2c1, addr<<1, &map, 1, 20);
 	HAL_I2C_Master_Receive(&hi2c1,((addr<<1)|0x01),buf,2,20);
 	int16_t raw = ((uint16_t)buf[0] << 8) | buf[1];
 HAL_UART_Transmit(&huart1, (uint8_t *)&raw, 2, HAL_MAX_DELAY);
