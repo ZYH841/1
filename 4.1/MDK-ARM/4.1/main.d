@@ -28,3 +28,4 @@
 4.1\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_pwr.h
 4.1\main.o: ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h
 4.1\main.o: D:\keil5\core\ARM\ARMCC\Bin\..\include\stdio.h
+4.1\main.o: D:\keil5\core\ARM\ARMCC\Bin\..\include\string.h
