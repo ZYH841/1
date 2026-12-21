@@ -103,13 +103,16 @@ int main(void)
 	char tx_str[32];
   /* USER CODE BEGIN 2 */
 	uint8_t map= 0x00;
+char test[] = "UART_TEST\r\n";
+HAL_UART_Transmit(&huart1, (uint8_t*)test, strlen(test), HAL_MAX_DELAY);
 
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
-  {
+  {	sprintf(tx_str,"LM75A NOT FOUND!\r\n");
+		HAL_UART_Transmit(&huart1,(uint8_t*)tx_str,strlen(tx_str),HAL_MAX_DELAY);
 		if(HAL_I2C_IsDeviceReady(&hi2c1,(uint16_t)(addr<<1),3,HAL_MAX_DELAY)==HAL_OK)
 {
 if(HAL_I2C_Mem_Read(&hi2c1, addr<<1, 0x00, I2C_MEMADD_SIZE_8BIT, buf, 2, HAL_MAX_DELAY) == HAL_OK)
@@ -122,6 +125,10 @@ if(HAL_I2C_Mem_Read(&hi2c1, addr<<1, 0x00, I2C_MEMADD_SIZE_8BIT, buf, 2, HAL_MAX
 			HAL_UART_Transmit(&huart1,(uint8_t*)tx_str,strlen(tx_str),HAL_MAX_DELAY);
 
         }
+				else{
+		sprintf(tx_str,"LM75A NOT FOUND!\r\n");
+		HAL_UART_Transmit(&huart1,(uint8_t*)tx_str,strlen(tx_str),HAL_MAX_DELAY);
+	}
 
 	
 
@@ -188,7 +195,7 @@ static void MX_I2C1_Init(void)
 
   /* USER CODE END I2C1_Init 1 */
   hi2c1.Instance = I2C1;
-  hi2c1.Init.ClockSpeed = 400000;
+  hi2c1.Init.ClockSpeed = 100000;
   hi2c1.Init.DutyCycle = I2C_DUTYCYCLE_2;
   hi2c1.Init.OwnAddress1 = 0;
   hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
