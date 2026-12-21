@@ -46,7 +46,7 @@ CAN_HandleTypeDef hcan;
 TIM_HandleTypeDef htim1;
 
 /* USER CODE BEGIN PV */
-uint8_t  c=0,cnt=0,d=0;
+volatile uint8_t  c=0,cnt=0,d=0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -87,7 +87,27 @@ void CAN_send_CMD(uint32_t MOTOR_ID, CAN_TxHeaderTypeDef *TX, uint8_t *tx_buf, u
     TX->RTR = CAN_RTR_DATA;
     TX->DLC = 8;
     *tx_buf = order;
-    HAL_CAN_AddTxMessage(&hcan, TX, tx_buf, &can_mailbox);
+	HAL_StatusTypeDef ret = HAL_CAN_AddTxMessage(&hcan, TX, tx_buf, &can_mailbox);
+if(ret == HAL_OK)
+{
+  HAL_GPIO_TogglePin(GPIOC,GPIO_PIN_13);
+}
+else
+{
+   HAL_GPIO_TogglePin(GPIOC,GPIO_PIN_13);
+	HAL_Delay(100);
+	HAL_GPIO_TogglePin(GPIOC,GPIO_PIN_13);
+}
+if(HAL_CAN_IsTxMessagePending(&hcan, can_mailbox) == 0)
+{
+    HAL_GPIO_TogglePin(GPIOC,GPIO_PIN_13);
+	HAL_Delay(100);
+	HAL_GPIO_TogglePin(GPIOC,GPIO_PIN_13);
+	    HAL_GPIO_TogglePin(GPIOC,GPIO_PIN_13);
+	HAL_Delay(100);
+	HAL_GPIO_TogglePin(GPIOC,GPIO_PIN_13);
+}
+
 }
 
 /* USER CODE END 0 */
@@ -141,6 +161,7 @@ tx_header.RTR = CAN_RTR_DATA;
 tx_header.DLC = 8;*/
 
 
+hcan.Init.AutoRetransmission = ENABLE;
 
   /* USER CODE END 2 */
 
@@ -154,10 +175,10 @@ if(c==1){
 uint8_t tx_buf[8];               
 CAN_send_CMD(0x000, &tx_header, tx_buf, 0x01);
 c=0;
-	uint32_t mailbox;
-if(HAL_CAN_AddTxMessage(&hcan, &tx_header, tx_buf, &mailbox) == HAL_OK)
-{
-HAL_GPIO_TogglePin(GPIOC,GPIO_PIN_13);}
+//	uint32_t mailbox;
+//if(HAL_CAN_AddTxMessage(&hcan, &tx_header, tx_buf, &mailbox) == HAL_OK)
+//{
+//HAL_GPIO_TogglePin(GPIOC,GPIO_PIN_13);}
 
 }
 
@@ -381,18 +402,18 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
   }
 }
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
-{
+{                                                                                                                  
   CAN_RxHeaderTypeDef rx_header;
   uint8_t rx_data[8];
   HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &rx_header, rx_data);
-   HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
+   HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);                                                                                                                                                                                                                                                                                          
   can_rx_flag = 1;
-}
+}                                     
 /* USER CODE END 4 */
 
-/**
+/**                    
   * @brief  This function is executed in case of error occurrence.
-  * @retval None
+  * @retval None                                             
   */
 void Error_Handler(void)
 {
