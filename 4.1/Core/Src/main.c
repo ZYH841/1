@@ -100,12 +100,11 @@ int main(void)
   MX_DMA_Init();
   MX_I2C1_Init();
   MX_USART1_UART_Init();
-	char tx_str[32];
   /* USER CODE BEGIN 2 */
 	uint8_t map= 0x00;
 char test[] = "UART_TEST\r\n";
 HAL_UART_Transmit(&huart1, (uint8_t*)test, strlen(test), HAL_MAX_DELAY);
-
+char tx_str[32];
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -195,7 +194,7 @@ static void MX_I2C1_Init(void)
 
   /* USER CODE END I2C1_Init 1 */
   hi2c1.Instance = I2C1;
-  hi2c1.Init.ClockSpeed = 100000;
+  hi2c1.Init.ClockSpeed = 400000;
   hi2c1.Init.DutyCycle = I2C_DUTYCYCLE_2;
   hi2c1.Init.OwnAddress1 = 0;
   hi2c1.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
